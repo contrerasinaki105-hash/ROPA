@@ -1,0 +1,47 @@
+
+  <main id="contenido" class="page">
+    <div class="wrap">
+      <header class="phead" style="padding-bottom:16px">
+        <ol class="crumbs" data-pdp-crumbs><li><a href="index.html">Inicio</a></li><li><a href="catalogo.html">Catálogo</a></li></ol>
+      </header>
+      <div data-pdp-root>
+        <div class="empty" data-pdp-empty hidden>
+          <h3>No encontramos este producto</h3>
+          <p>Puede que el enlace esté incompleto o que el producto ya no esté publicado.</p>
+          <a class="btn btn--dark" href="catalogo.html"><span>Volver al catálogo</span></a>
+        </div>
+      </div>
+    </div>
+
+    <section class="sec sec--paper" style="padding-top:0" data-related-section hidden>
+      <div class="wrap">
+        <span class="axis-line" data-axis-draw aria-hidden="true"></span>
+        <div class="sec__head"><div><p class="eyebrow eyebrow--dark">También te puede gustar</p><h2 class="h2">De la misma categoría</h2></div></div>
+        <div class="rail" data-products="related" data-limit="8"></div>
+      </div>
+    </section>
+    <section class="sec sec--mist" data-recent-section hidden>
+      <div class="wrap">
+        <div class="sec__head"><div><p class="eyebrow eyebrow--dark">Recently Viewed</p><h2 class="h2">Lo que viste</h2></div></div>
+        <div class="rail" data-products="recent" data-limit="12"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Size Finder -->
+  <div class="drawer" id="size-finder" data-drawer="size" hidden role="dialog" aria-modal="true" aria-labelledby="sf-title">
+    <div class="drawer__panel" data-lenis-prevent>
+      <div class="drawer__head"><h2 id="sf-title">Size Finder</h2><button type="button" class="icon-close" aria-label="Cerrar" data-drawer-close>×</button></div>
+      <p data-sf-intro></p>
+      <form class="sf-form" data-sf-form novalidate>
+        <div class="grid2">
+          <div class="field"><label for="sf-chest">Contorno de pecho</label><input id="sf-chest" name="chest" type="number" inputmode="decimal" min="60" max="220" required aria-describedby="sf-chest-e"><span class="field__error" id="sf-chest-e"></span></div>
+          <div class="field"><label for="sf-unit">Unidad</label><select id="sf-unit" name="unit"><option value="cm">Centímetros</option><option value="in">Pulgadas</option></select></div>
+        </div>
+        <button type="submit" class="btn btn--dark"><span>Calcular mi talla</span></button>
+      </form>
+      <div data-sf-result aria-live="polite"></div>
+      <div data-sf-table></div>
+      <p class="field__hint">¿Dudas? Escríbenos con tu medida y la prenda, y te asesoramos.</p>
+    </div>
+  </div>

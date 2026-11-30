@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BIG & TALL — Beyond size. Beyond style.</title>
+  <meta name="description" content="Moda de 1XL a 6XL en Guatemala y Chiquimula. Prototipo de WebYA.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#080808">
+  <meta property="og:title" content="BIG & TALL — Beyond size. Beyond style.">
+  <meta property="og:description" content="Moda de 1XL a 6XL en Guatemala y Chiquimula. Prototipo de WebYA.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080808'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='44' fill='%23fff' text-anchor='middle'%3E%26%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.bigandtall.com.gt">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261129k">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261129k">
+  <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+</head>
+<body data-page="home">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="nav" data-nav>
+    <div class="nav__bar" data-hero-in="nav">
+      <button class="nav__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
+      <nav class="nav__primary" aria-label="Principal"><ul>
+        <li><button type="button" class="nav__link" aria-expanded="false" aria-controls="mega-men" data-mega="men">Men</button></li>
+        <li><button type="button" class="nav__link" aria-expanded="false" aria-controls="mega-women" data-mega="women">Women</button></li>
+        <li><a class="nav__link" href="catalogo.html?sort=new">New Arrivals</a></li>
+        <li><button type="button" class="nav__link" aria-expanded="false" aria-controls="mega-brands" data-mega="brands">Brands</button></li>
+      </ul></nav>
+      <a class="logo" href="index.html" aria-label="BIG & TALL, inicio"><span class="logo__word">BIG</span><span class="logo__amp">&amp;</span><span class="logo__word">TALL</span></a>
+      <div class="nav__tools">
+        <button type="button" class="icon-btn" aria-label="Buscar" aria-expanded="false" aria-controls="buscador" data-search-toggle><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+        <a class="icon-btn icon-btn--hide-sm" href="favoritos.html" aria-label="Favoritos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span class="icon-btn__count" data-count="wish" hidden>0</span></a>
+        <a class="icon-btn icon-btn--hide-sm" href="https://www.bigandtall.com.gt/web/login" target="_blank" rel="noopener" aria-label="Mi cuenta (portal actual de Odoo, abre otra pestaña)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg></a>
+        <a class="icon-btn" href="carrito.html" aria-label="Bolsa de compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="icon-btn__count" data-count="cart">0</span></a>
+      </div>
+    </div>
+    <div class="search" id="buscador" hidden>
+      <form class="search__form" action="catalogo.html" method="get" role="search" data-search-form>
+        <label class="sr-only" for="q">Buscar productos</label>
+        <input id="q" name="q" type="search" placeholder="Camisas, polos, Thickems, 3XL, azul…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugerencias" aria-autocomplete="list" data-search-input>
+        <button type="submit" class="btn btn--light btn--sm"><span>Buscar</span></button>
+      </form>
+      <div class="suggest" id="sugerencias" role="listbox" aria-label="Sugerencias" data-suggest hidden></div>
+    </div>
+    
+    <div class="mega" id="mega-men" data-panel="men" hidden>
+      <div class="mega__inner">
+        <div class="mega__col"><p class="mega__label">Categorías</p><ul class="mega__list"><li><a href="catalogo.html?g=men&amp;cat=Camisas">Camisas</a><span>Manga larga · Manga corta</span></li><li><a href="catalogo.html?g=men&amp;cat=Playeras+y+Polos">Playeras y Polos</a><span>Cuello redondo · Polos</span></li><li><a href="catalogo.html?g=men&amp;cat=Pantalones">Pantalones</a><span>De lona · Joggers</span></li><li><a href="catalogo.html?g=men&amp;cat=Pantalonetas">Pantalonetas</a></li><li><a href="catalogo.html?g=men&amp;cat=Suéteres+y+Chaquetas">Suéteres y Chaquetas</a></li><li><a href="catalogo.html?g=men&amp;cat=Ropa+interior+y+Accesorios">Ropa interior y Accesorios</a></li></ul></div>
+        <div class="mega__col"><p class="mega__label">Marcas</p><ul class="mega__list mega__list--brands"><li><a href="catalogo.html?brand=Thickems">Thickems</a></li><li><a href="catalogo.html?brand=Van+Heusen">Van Heusen</a></li><li><a href="catalogo.html?brand=Mode+XL">Mode XL</a></li><li><a href="catalogo.html?brand=Wrangler">Wrangler</a></li><li><a href="catalogo.html?brand=Columbia">Columbia</a></li><li><a href="catalogo.html?brand=Nautica">Nautica</a></li></ul>
+          <button type="button" class="link-arrow" data-mega-jump="brands">Ver todas las marcas</button></div>
+        <div class="mega__col"><p class="mega__label">Descubrir</p><ul class="mega__list">
+          <li><a href="catalogo.html?g=men&amp;sort=new">New Arrivals</a><span>Orden provisional hasta conectar Odoo</span></li>
+          <li><a href="index.html#personal-shopper">Personal Shopper</a><span>Encuentra tu prenda en 4 pasos</span></li>
+          <li><a href="favoritos.html">Mis favoritos</a></li></ul>
+          <p class="mega__sizes" aria-label="Tallas del catálogo">1XL — 6XL · 38 — 62</p></div>
+        <figure class="mega__photo frame mega__photo--img"><img src="https://www.bigandtall.com.gt/web/image/product.template/1460/image_1024" width="1024" height="1280" loading="lazy" alt="Modelo con chaqueta verde y jeans"><figcaption>Nueva temporada · Men</figcaption></figure>
+      </div>
+    </div>
+    <div class="mega" id="mega-women" data-panel="women" hidden>
+      <div class="mega__inner">
+        <div class="mega__col mega__col--wide"><p class="mega__label">Women</p>
+          <p class="mega__pending"><span class="marker">[CATÁLOGO DE MUJER — POR CONFIRMAR CON BIG &amp; TALL]</span></p>
+          <p class="mega__note">La tienda actual no tiene categorías de mujer. Puedes ver cómo se verá la sección con productos de demostración.</p>
+          <a class="link-arrow" href="catalogo.html?g=women">Ver Women (demostración)</a></div>
+        <figure class="mega__photo frame"><div class="slot slot--dark" role="img" aria-label="Espacio para foto editorial de mujer"><span>Foto editorial · mujer</span><small>Espacio reservado · 4:5</small></div></figure>
+      </div>
+    </div>
+    <div class="mega" id="mega-brands" data-panel="brands" hidden>
+      <div class="mega__inner mega__inner--brands"><p class="mega__label">Marcas en el catálogo</p>
+        <ul class="brand-cloud" data-brand-cloud></ul>
+        <p class="mega__note">Lista leída de los filtros de la tienda actual (29/11/2026). Las marcas con enlace tienen productos en este prototipo.</p></div>
+    </div>
+  </header>
+  <div class="mmenu" id="menu-movil" hidden data-lenis-prevent>
+    <div class="mmenu__inner">
+      <details class="mmenu__group"><summary>Men</summary><ul>
+        <li><a href="catalogo.html?g=men">Todo Men</a></li>
+        <li><a href="catalogo.html?g=men&amp;cat=Camisas">Camisas</a></li>
+        <li><a href="catalogo.html?g=men&amp;cat=Playeras+y+Polos">Playeras y Polos</a></li>
+        <li><a href="catalogo.html?g=men&amp;cat=Pantalones">Pantalones</a></li>
+        <li><a href="catalogo.html?g=men&amp;cat=Pantalonetas">Pantalonetas</a></li>
+        <li><a href="catalogo.html?g=men&amp;cat=Su%C3%A9teres+y+Chaquetas">Suéteres y Chaquetas</a></li>
+        <li><a href="catalogo.html?g=men&amp;cat=Ropa+interior+y+Accesorios">Ropa interior y Accesorios</a></li></ul></details>
+      <details class="mmenu__group"><summary>Women</summary><p class="mmenu__pending"><span class="marker">[CATÁLOGO DE MUJER — POR CONFIRMAR]</span></p><ul><li><a href="catalogo.html?g=women">Ver demostración</a></li></ul></details>
+      <a class="mmenu__link" href="catalogo.html?sort=new">New Arrivals</a>
+      <details class="mmenu__group"><summary>Brands</summary><ul class="mmenu__brands" data-brand-list></ul></details>
+      <div class="mmenu__foot">
+        <a href="index.html#personal-shopper">Personal Shopper</a>
+        <a href="favoritos.html">Favoritos</a>
+        <a href="https://www.bigandtall.com.gt/web/login" target="_blank" rel="noopener">Mi cuenta (portal actual)</a>
+        <a href="index.html#tiendas">Tiendas · Guatemala y Chiquimula</a>
+      </div>
+    </div>
+  </div>
+  <main id="contenido">
+    <!-- ===== Portada ===== -->
+    <section class="hero" data-portada aria-label="Portada">
+      <div class="hero__frame">
+        <div class="hero__media" data-hero-media>
+          <div class="hero__media-in" data-hero-img>
+            <!-- Video de campaña: poner la ruta en data-src (MP4 H.264 sin audio). Vacío = sin video. -->
+            <video class="hero__video" muted playsinline loop preload="none" data-src="" aria-hidden="true"></video>
+            <div class="hero__models">
+              <img src="https://www.bigandtall.com.gt/web/image/product.template/1221/image_1024" width="1024" height="1280" alt="Modelo con camisa manga larga Stylus color corinto oscuro" fetchpriority="high">
+              <img src="https://www.bigandtall.com.gt/web/image/product.template/1175/image_1024" width="1024" height="1280" alt="Modelo con camisa manga corta Stylus mostaza">
+              <img src="https://www.bigandtall.com.gt/web/image/product.template/1410/image_1024" width="1024" height="1280" alt="Modelo con playera negra Mode XL">
+            </div>
+            <div class="hero__shade" aria-hidden="true"></div>
+            <div class="hero__light" aria-hidden="true"></div>
+            <div class="hero__grain" aria-hidden="true"></div>
+          </div>
+          <p class="hero__demo"><span class="prov prov--verified">Modelos reales del catálogo</span> Video de campaña pendiente</p>
+        </div>
+      </div>
+      <ol class="scale" aria-hidden="true"><li data-tick>6XL</li><li data-tick>5XL</li><li data-tick>4XL</li><li data-tick>3XL</li><li data-tick>2XL</li><li data-tick>1XL</li></ol>
+      <div class="hero__content">
+        <p class="eyebrow" data-hero-in>Guatemala · Chiquimula</p>
+        <h1 class="hero__title">
+          <span class="hero__line"><span class="hero__line-in">Beyond size.</span></span>
+          <span class="hero__line"><span class="hero__line-in">Beyond <em>style.</em></span></span>
+        </h1>
+        <div class="hero__cta">
+          <span class="hero__rule" data-rule aria-hidden="true"></span>
+          <div class="hero__actions" data-hero-in>
+            <a class="btn btn--light" href="catalogo.html?g=men"><span>Shop Men</span></a>
+            <span class="hero__divider" data-divider aria-hidden="true"></span>
+            <a class="btn btn--ghost" href="catalogo.html?g=women"><span>Shop Women</span></a>
+          </div>
+        </div>
+      </div>
+      <span class="axis axis--h" data-axis-h aria-hidden="true"></span>
+      <span class="axis axis--v" data-axis-v aria-hidden="true"></span>
+    </section>
+
+    <!-- ===== Shop Men / Shop Women ===== -->
+    <section class="sec sec--ink" aria-labelledby="t-split">
+      <div class="wrap">
+        <div class="sec__head" data-reveal>
+          <div><p class="eyebrow">Colecciones</p><h2 class="h2" id="t-split">Dos entradas, una misma medida</h2></div>
+        </div>
+        <div class="split">
+          <a class="split__item" href="catalogo.html?g=men" data-reveal>
+            <span class="split__top"><span class="prov prov--verified">Foto de producto real</span></span>
+            <div class="split__photo"><img src="https://www.bigandtall.com.gt/web/image/product.template/1217/image_1024" width="1024" height="1280" loading="lazy" alt="Modelo con camisa manga larga estampada Shaquille O'Neal"></div>
+            <div class="split__cap"><h3 class="split__title">Men</h3><span class="link-arrow">Ver catálogo</span></div>
+          </a>
+          <a class="split__item" href="catalogo.html?g=women" data-reveal>
+            <span class="split__top"><span class="prov prov--demo">Demostración</span></span>
+            <div class="slot slot--dark" role="img" aria-label="Espacio para foto editorial de mujer"><span>Foto editorial · mujer</span><small>Espacio reservado · 4:5</small></div>
+            <div class="split__cap"><h3 class="split__title">Women</h3><span class="link-arrow">Ver demostración</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== Encuentra tu estilo (fotos de categoría del sitio actual) ===== -->
+    <section class="sec sec--paper" aria-labelledby="t-cats">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow eyebrow--dark">Encuentra tu estilo</p><h2 class="h2" id="t-cats">Lo básico, a tu medida</h2>
+            <p class="sec__lede"><span class="prov prov--verified">Fotos reales del catálogo</span> Una prenda real por categoría; cada foto lleva a su búsqueda.</p></div>
+          <a class="link-arrow link-arrow--dark" href="catalogo.html?g=men">Ver todo</a>
+        </div>
+        <div class="cats">
+          <a class="cat" href="catalogo.html?cat=Playeras+y+Polos&amp;q=playera" data-reveal><img src="https://www.bigandtall.com.gt/web/image/product.template/1409/image_512" srcset="https://www.bigandtall.com.gt/web/image/product.template/1409/image_512 512w, https://www.bigandtall.com.gt/web/image/product.template/1409/image_1024 1024w" sizes="(min-width:900px) 30vw, 50vw" width="512" height="640" loading="lazy" alt="Modelo con playera Thickems color corinto"><span class="cat__label">Playeras</span></a>
+          <a class="cat" href="catalogo.html?cat=Playeras+y+Polos&amp;q=polo" data-reveal><img src="https://www.bigandtall.com.gt/web/image/product.template/1449/image_512" srcset="https://www.bigandtall.com.gt/web/image/product.template/1449/image_512 512w, https://www.bigandtall.com.gt/web/image/product.template/1449/image_1024 1024w" sizes="(min-width:900px) 30vw, 50vw" width="512" height="640" loading="lazy" alt="Modelo con polo US Polo Assn amarillo"><span class="cat__label">Polos</span></a>
+          <a class="cat" href="catalogo.html?cat=Camisas&amp;q=manga+larga" data-reveal><img src="https://www.bigandtall.com.gt/web/image/product.template/1220/image_512" srcset="https://www.bigandtall.com.gt/web/image/product.template/1220/image_512 512w, https://www.bigandtall.com.gt/web/image/product.template/1220/image_1024 1024w" sizes="(min-width:900px) 30vw, 50vw" width="512" height="640" loading="lazy" alt="Modelo con camisa manga larga Mode XL verde olivo"><span class="cat__label">Camisas manga larga</span></a>
+          <a class="cat" href="catalogo.html?cat=Camisas&amp;q=manga+corta" data-reveal><img src="https://www.bigandtall.com.gt/web/image/product.template/1174/image_512" srcset="https://www.bigandtall.com.gt/web/image/product.template/1174/image_512 512w, https://www.bigandtall.com.gt/web/image/product.template/1174/image_1024 1024w" sizes="(min-width:900px) 30vw, 50vw" width="512" height="640" loading="lazy" alt="Modelo con camisa manga corta estampada St. John's Bay"><span class="cat__label">Camisas manga corta</span></a>
+          <a class="cat" href="catalogo.html?cat=Pantalones&amp;q=lona" data-reveal><img src="https://www.bigandtall.com.gt/web/image/product.template/1314/image_512" srcset="https://www.bigandtall.com.gt/web/image/product.template/1314/image_512 512w, https://www.bigandtall.com.gt/web/image/product.template/1314/image_1024 1024w" sizes="(min-width:900px) 30vw, 50vw" width="512" height="640" loading="lazy" alt="Pantalón de lona Wrangler"><span class="cat__label">Jeans</span></a>
+          <a class="cat" href="catalogo.html?cat=Pantalones&amp;q=jogger" data-reveal><img src="https://www.bigandtall.com.gt/web/image/product.template/1239/image_512" srcset="https://www.bigandtall.com.gt/web/image/product.template/1239/image_512 512w, https://www.bigandtall.com.gt/web/image/product.template/1239/image_1024 1024w" sizes="(min-width:900px) 30vw, 50vw" width="512" height="640" loading="lazy" alt="Joggers Magnus beige"><span class="cat__label">Joggers</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== New Arrivals ===== -->
+    <section class="sec sec--paper" aria-labelledby="t-new">
+      <div class="wrap">
+        <span class="axis-line" data-axis-draw aria-hidden="true"></span>
+        <div class="sec__head">
+          <div><p class="eyebrow eyebrow--dark">New Arrivals</p><h2 class="h2" id="t-new">Recién llegados</h2>
+            <p class="sec__lede">Productos reales del catálogo actual. <span class="prov prov--pending">Orden de novedades: pendiente de Odoo</span></p></div>
+          <a class="link-arrow link-arrow--dark" href="catalogo.html?sort=new">Ver todo</a>
+        </div>
+        <div class="rail" data-products="new" data-limit="8"></div>
+      </div>
+    </section>
+
+    <!-- ===== Personal Shopper ===== -->
+    <section class="sec sec--ink" id="personal-shopper" aria-labelledby="t-ps">
+      <div class="wrap ps">
+        <div data-reveal>
+          <p class="eyebrow">Personal Shopper</p>
+          <h2 class="h2" id="t-ps">Tu talla, tu estilo, tu presupuesto</h2>
+          <p class="sec__lede">Cuatro respuestas y te mostramos lo que sí te queda. Usa las categorías, tallas y precios reales del catálogo.</p>
+        </div>
+        <form class="ps__form" action="catalogo.html" method="get" data-ps-form>
+          <fieldset class="ps__step"><legend>1 · ¿Para quién?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="g" value="men" checked><span>Hombre</span></label>
+              <label class="chip"><input type="radio" name="g" value="women"><span>Mujer · demostración</span></label>
+            </div></fieldset>
+          <fieldset class="ps__step"><legend>2 · ¿Qué buscas?</legend><div class="chips" data-ps-cats></div></fieldset>
+          <fieldset class="ps__step"><legend>3 · ¿Tu talla?</legend>
+            <div class="chips" data-ps-sizes></div>
+            <p class="news__note">¿No la sabes? <a href="producto.html?id=1220#size-finder">Abre el Size Finder</a>.</p></fieldset>
+          <fieldset class="ps__step"><legend>4 · Presupuesto máximo</legend>
+            <div class="range"><output data-ps-out>Q 600</output>
+              <input type="range" name="max" min="50" max="600" step="10" value="600" aria-label="Presupuesto máximo en quetzales" data-ps-range></div></fieldset>
+          <button type="submit" class="btn btn--light"><span>Ver mis prendas</span></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Campaña editorial (Editorial Shopping) ===== -->
+    <section class="sec sec--ink" aria-labelledby="t-camp" style="padding-top:0">
+      <div class="wrap">
+        <span class="axis-line" data-axis-draw aria-hidden="true"></span>
+        <div class="sec__head">
+          <div><p class="eyebrow">Editorial · Shop the look</p><h2 class="h2" id="t-camp">Capas para la <em>temporada</em></h2>
+            <p class="sec__lede"><span class="prov prov--demo">Look de demostración</span> Armado con fotos y precios reales del catálogo; se reemplaza por la foto de campaña oficial.</p></div>
+        </div>
+        <div class="campaign" data-campaign>
+          <div class="campaign__frame" data-parallax>
+            <div class="look" aria-label="Look armado con fotos reales de producto">
+              <img src="https://www.bigandtall.com.gt/web/image/product.template/1471/image_1024" width="1024" height="1280" loading="lazy" alt="Chaleco Stretch verde">
+              <img src="https://www.bigandtall.com.gt/web/image/product.template/1218/image_1024" width="1024" height="1280" loading="lazy" alt="Camisa manga larga Magnus celeste">
+              <img src="https://www.bigandtall.com.gt/web/image/product.template/1311/image_1024" width="1024" height="1280" loading="lazy" alt="Pantalón de lona Wrangler">
+            </div>
+            <button type="button" class="hotspot" style="left:16.6%;top:40%" aria-label="Ver chaleco" aria-pressed="false" data-hotspot="1471"></button>
+            <button type="button" class="hotspot" style="left:50%;top:36%" aria-label="Ver camisa" aria-pressed="false" data-hotspot="1218"></button>
+            <button type="button" class="hotspot" style="left:83.3%;top:62%" aria-label="Ver pantalón" aria-pressed="false" data-hotspot="1311"></button>
+          </div>
+          <div class="campaign__products" data-campaign-products="1471,1218,1311"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Best Sellers ===== -->
+    <section class="sec sec--mist" aria-labelledby="t-best">
+      <div class="wrap">
+        <div class="sec__head">
+          <div><p class="eyebrow eyebrow--dark">Best Sellers</p><h2 class="h2" id="t-best">Los más elegidos</h2>
+            <p class="sec__lede"><span class="prov prov--pending">Ranking pendiente</span> Se calculará con los pedidos confirmados en Odoo. Mientras, mostramos productos del catálogo con más tallas disponibles.</p></div>
+          <a class="link-arrow link-arrow--dark" href="catalogo.html?g=men">Ver catálogo</a>
+        </div>
+        <div class="grid-products grid-products--4" data-products="sizes" data-limit="4"></div>
+      </div>
+    </section>
+
+    <!-- ===== Marcas ===== -->
+    <section class="sec sec--paper" id="marcas" aria-labelledby="t-brands">
+      <div class="wrap">
+        <div class="sec__head"><div><p class="eyebrow eyebrow--dark">Featured Brands</p><h2 class="h2" id="t-brands">Marcas que te quedan</h2></div></div>
+        <div class="brands" data-brands-strip></div>
+      </div>
+    </section>
+
+    <!-- ===== Historia ===== -->
+    <section class="sec sec--ink" aria-labelledby="t-story">
+      <div class="wrap story">
+        <div><p class="eyebrow">Our Story</p><h2 class="h2" id="t-story">Hecho a la medida de quien no cabe en lo estándar</h2></div>
+        <span class="story__axis" aria-hidden="true"></span>
+        <div class="story__text">
+          <p class="lead">Big &amp; Tall reúne marcas internacionales en tallas grandes, con dos tiendas en Guatemala y una tienda en línea.</p>
+          <p><span class="marker-inline">[HISTORIA DE LA MARCA: año de fundación, propósito y fundadores — pendiente del cliente]</span></p>
+          <a class="link-arrow" href="#tiendas">Visítanos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Vistos recientemente ===== -->
+    <section class="sec sec--paper" aria-labelledby="t-recent" data-recent-section hidden>
+      <div class="wrap">
+        <div class="sec__head"><div><p class="eyebrow eyebrow--dark">Recently Viewed</p><h2 class="h2" id="t-recent">Lo que viste</h2></div></div>
+        <div class="rail" data-products="recent" data-limit="12"></div>
+      </div>
+    </section>
+
+    <!-- ===== Tiendas ===== -->
+    <section class="sec sec--paper" id="tiendas" aria-labelledby="t-stores" style="padding-top:0">
+      <div class="wrap">
+        <span class="axis-line" data-axis-draw aria-hidden="true"></span>
+        <div class="sec__head"><div><p class="eyebrow eyebrow--dark">Visit Our Stores</p><h2 class="h2" id="t-stores">Pruébatelo en tienda</h2></div></div>
+        <div class="store-photos">
+          <figure><img src="img/sitio/tienda-1.webp" width="690" height="460" loading="lazy" alt="Fachada de tienda Big &amp; Tall con vitrina de tallas grandes"></figure>
+          <figure><img src="img/sitio/tienda-2.webp" width="690" height="460" loading="lazy" alt="Fachada con rótulo Big &amp; Tall Tallas Grandes, hombre y mujer"></figure>
+          <figcaption class="field__hint"><span class="prov prov--verified">Imágenes de bigandtall.com.gt/sucursales</span> Ilustrativas según el nombre de archivo publicado; conviene reemplazarlas por fotos reales de cada tienda.</figcaption>
+        </div>
+        <div class="stores" data-stores></div>
+      </div>
+    </section>
+
+    <!-- ===== Newsletter ===== -->
+    <section class="sec sec--ink" aria-labelledby="t-news">
+      <div class="wrap news">
+        <div><p class="eyebrow">Newsletter</p><h2 class="h2" id="t-news">Primero en saber de cada llegada</h2></div>
+        <div>
+          <form data-news-form novalidate>
+            <label class="sr-only" for="news-email">Correo electrónico</label>
+            <input id="news-email" type="email" name="email" placeholder="tu@correo.com" autocomplete="email" required>
+            <button type="submit" class="btn btn--light btn--sm"><span>Suscribirme</span></button>
+          </form>
+          <p class="news__note" data-news-msg><span class="prov prov--pending">Herramienta de correo pendiente</span> En este prototipo no se guarda tu correo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <p class="footer__logo"><span>BIG</span><em>&amp;</em><span>TALL</span></p>
+          <p>Beyond size. Beyond style. Ropa de 1XL a 6XL en Ciudad de Guatemala y Chiquimula.</p>
+          <p><small>Logotipo tipográfico provisional hasta recibir el logo oficial en vector.</small></p>
+        </div>
+        <div><h4>Comprar</h4><ul>
+          <li><a href="catalogo.html?g=men">Men</a></li><li><a href="catalogo.html?g=women">Women (demostración)</a></li>
+          <li><a href="catalogo.html?sort=new">New Arrivals</a></li><li><a href="index.html#marcas">Brands</a></li>
+          <li><a href="index.html#personal-shopper">Personal Shopper</a></li></ul></div>
+        <div><h4>Ayuda</h4><ul>
+          <li><a href="carrito.html">Bolsa de compras</a></li><li><a href="favoritos.html">Favoritos</a></li>
+          <li><a href="index.html#tiendas">Tiendas y horarios</a></li>
+          <li><a href="https://www.bigandtall.com.gt/terms" target="_blank" rel="noopener">Términos (sitio actual)</a></li>
+          <li><a href="https://www.bigandtall.com.gt/privacy" target="_blank" rel="noopener">Privacidad (sitio actual)</a></li></ul></div>
+        <div><h4>Síguenos</h4><ul>
+          <li><a href="https://www.instagram.com/bigandtallgt/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/bigandtallgt" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.tiktok.com/@bigandtallgt" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>© 2026 Big and Tall S.A. BIG &amp; TALL® es una marca registrada de Big and Tall S.A.</span>
+        <span>Prototipo de WebYA · No es el sitio oficial · 29/11/2026</span>
+      </div>
+    </div>
+  </footer>
+  <button type="button" class="review-toggle" aria-pressed="true" data-review-toggle>Sellos de datos</button>
+  <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+  <div class="modal" data-modal hidden role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal__box">
+    <h2 id="modal-title" data-modal-title></h2><div data-modal-body></div>
+    <div class="modal__actions" data-modal-actions></div></div></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
+  <script src="assets/js/data.js?v=20261129k" defer></script>
+  <script src="assets/js/app.js?v=20261129k" defer></script>
+</body>
+</html>

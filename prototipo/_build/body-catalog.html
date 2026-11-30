@@ -1,0 +1,48 @@
+
+  <main id="contenido" class="page">
+    <div class="wrap">
+      <header class="phead">
+        <ol class="crumbs"><li><a href="index.html">Inicio</a></li><li data-crumb>Catálogo</li></ol>
+        <h1 class="h2" data-cat-title>Catálogo</h1>
+      </header>
+      <div data-cat-notice></div>
+      <div class="catalog">
+        <aside class="filters" id="filtros" aria-label="Filtros" data-filters>
+          <div class="filters__head"><h2>Filtros</h2><button type="button" class="icon-close" aria-label="Cerrar filtros" data-filters-close>×</button></div>
+          <form data-filter-form>
+            <fieldset class="fgroup"><legend>Colección</legend><div class="chips">
+              <label class="chip"><input type="radio" name="g" value=""><span>Todo</span></label>
+              <label class="chip"><input type="radio" name="g" value="men"><span>Men</span></label>
+              <label class="chip"><input type="radio" name="g" value="women"><span>Women · demo</span></label></div></fieldset>
+            <fieldset class="fgroup"><legend>Categoría</legend><div class="chips" data-f="cat"></div></fieldset>
+            <fieldset class="fgroup"><legend>Marca</legend><div class="chips" data-f="brand"></div></fieldset>
+            <fieldset class="fgroup"><legend>Talla</legend><div class="chips" data-f="talla"></div></fieldset>
+            <fieldset class="fgroup"><legend>Color</legend><div class="chips" data-f="color"></div></fieldset>
+            <fieldset class="fgroup"><legend>Precio máximo</legend>
+              <div class="range"><output data-max-out>Sin límite</output><input type="range" name="max" min="50" max="600" step="10" value="600" aria-label="Precio máximo en quetzales" data-max></div></fieldset>
+            <fieldset class="fgroup"><legend>Disponibilidad</legend>
+              <p class="field__hint"><span class="prov prov--pending">Pendiente de Odoo</span> El filtro de existencias se activa al conectar el inventario real.</p></fieldset>
+          </form>
+          <div class="filters__apply">
+            <button type="button" class="btn btn--outline btn--sm" data-filters-clear><span>Limpiar</span></button>
+            <button type="button" class="btn btn--dark btn--sm" data-filters-close><span data-apply-label>Ver productos</span></button>
+          </div>
+        </aside>
+        <div>
+          <div class="toolbar">
+            <span class="toolbar__count" data-count-label aria-live="polite"></span>
+            <div class="toolbar__right">
+              <button type="button" class="btn-filter" aria-controls="filtros" aria-expanded="false" data-filters-open>Filtros</button>
+              <label class="sr-only" for="sort">Ordenar</label>
+              <select class="select" id="sort" data-sort>
+                <option value="">Destacados</option><option value="new">Novedades (provisional)</option>
+                <option value="price-asc">Precio: menor a mayor</option><option value="price-desc">Precio: mayor a menor</option><option value="name">Nombre A–Z</option>
+              </select>
+            </div>
+            <div class="active-filters" data-active></div>
+          </div>
+          <div class="grid-products" data-results style="margin-top:24px"></div>
+        </div>
+      </div>
+    </div>
+  </main>

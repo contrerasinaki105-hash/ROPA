@@ -1,0 +1,71 @@
+
+  <main id="contenido" class="page">
+    <div class="wrap">
+      <header class="phead">
+        <ol class="crumbs"><li><a href="index.html">Inicio</a></li><li><a href="carrito.html">Bolsa</a></li><li>Checkout</li></ol>
+        <h1 class="h2">Checkout</h1>
+      </header>
+      <div class="notice notice--pending"><span class="prov prov--pending">Pendiente de Odoo</span> Puedes llenar y validar todo el formulario. El pedido no se envía: se habilitará al conectar Odoo, sus métodos de entrega y de pago.</div>
+      <div class="co">
+        <form class="co__form" data-co-form novalidate>
+          <fieldset class="co__step"><legend>1 <span>Identificación</span></legend>
+            <div class="rcards rcards--2">
+              <label class="rcard"><input type="radio" name="mode" value="guest" checked><span><b>Comprar como invitado</b><small>Solo te pedimos lo necesario para entregar y facturar.</small></span></label>
+              <label class="rcard"><input type="radio" name="mode" value="account"><span><b>Con mi cuenta</b><small>Usa tus datos y direcciones guardadas.</small></span></label>
+            </div>
+            <div class="notice" data-account-box hidden>
+              <span>Las cuentas de clientes viven hoy en el portal de Odoo. En el sitio conectado iniciarás sesión aquí mismo; por ahora puedes <a href="https://www.bigandtall.com.gt/web/login" target="_blank" rel="noopener">abrir el portal actual</a> en otra pestaña.</span>
+            </div>
+          </fieldset>
+
+          <fieldset class="co__step"><legend>2 <span>Contacto</span></legend>
+            <div class="grid2">
+              <div class="field"><label for="f-first">Nombre</label><input id="f-first" name="first" autocomplete="given-name" required aria-describedby="e-first"><span class="field__error" id="e-first"></span></div>
+              <div class="field"><label for="f-last">Apellido</label><input id="f-last" name="last" autocomplete="family-name" required aria-describedby="e-last"><span class="field__error" id="e-last"></span></div>
+              <div class="field"><label for="f-email">Correo</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="field__error" id="e-email"></span></div>
+              <div class="field"><label for="f-phone">Teléfono (+502)</label><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="5555 5555" required aria-describedby="h-phone e-phone"><span class="field__hint" id="h-phone">8 dígitos</span><span class="field__error" id="e-phone"></span></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="co__step"><legend>3 <span>Entrega</span></legend>
+            <div class="rcards">
+              <label class="rcard"><input type="radio" name="delivery" value="home" checked><span><b>Envío a domicilio</b><small>Tiempo publicado hoy: 2 a 3 días hábiles. <span class="prov prov--pending">Costo y cobertura: Odoo</span></small></span></label>
+              <label class="rcard"><input type="radio" name="delivery" value="pickup-gt"><span><b>Recoger en tienda · Ciudad de Guatemala</b><small>Método "recoger en tienda" verificado en Odoo. <span class="prov prov--pending">Disponibilidad por producto: Odoo</span></small></span></label>
+              <label class="rcard"><input type="radio" name="delivery" value="pickup-chq"><span><b>Recoger en tienda · Chiquimula</b><small><span class="prov prov--pending">Por confirmar</span> Hoy no aparece como punto de recogida en Odoo.</small></span></label>
+            </div>
+            <div data-address>
+              <div class="field"><label for="f-address">Dirección</label><input id="f-address" name="address" autocomplete="street-address" required aria-describedby="e-address"><span class="field__error" id="e-address"></span></div>
+              <div class="grid2" style="margin-top:16px">
+                <div class="field"><label for="f-dept">Departamento</label><select id="f-dept" name="dept" required aria-describedby="e-dept"><option value="">Elige…</option></select><span class="field__error" id="e-dept"></span></div>
+                <div class="field"><label for="f-muni">Municipio</label><input id="f-muni" name="muni" required aria-describedby="h-muni e-muni"><span class="field__hint" id="h-muni">La lista oficial de municipios se cargará en la versión conectada.</span><span class="field__error" id="e-muni"></span></div>
+              </div>
+              <div class="field" style="margin-top:16px"><label for="f-ref">Referencias (opcional)</label><textarea id="f-ref" name="ref"></textarea></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="co__step"><legend>4 <span>Facturación</span></legend>
+            <div class="grid2">
+              <div class="field"><label for="f-nit">NIT o CF</label><input id="f-nit" name="nit" autocomplete="off" placeholder="CF o 1234567-8" required aria-describedby="h-nit e-nit"><span class="field__hint" id="h-nit">Escribe CF si eres consumidor final. Revisamos el formato; la SAT lo valida al facturar.</span><span class="field__error" id="e-nit"></span></div>
+              <div class="field"><label for="f-bname">Nombre para la factura</label><input id="f-bname" name="bname" autocomplete="name" required aria-describedby="e-bname"><span class="field__error" id="e-bname"></span></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="co__step"><legend>5 <span>Pago</span></legend>
+            <div class="notice notice--pending" style="margin:0"><span class="prov prov--pending">Pendiente</span> Los métodos de pago se cargarán desde los proveedores configurados en Odoo. No mostramos opciones inventadas.</div>
+            <label class="rcard"><input type="checkbox" name="terms" required><span><b>Acepto los términos y la política de privacidad</b><small><a href="https://www.bigandtall.com.gt/terms" target="_blank" rel="noopener">Términos</a> · <a href="https://www.bigandtall.com.gt/privacy" target="_blank" rel="noopener">Privacidad</a> (sitio actual)</small></span></label>
+            <span class="field__error" data-terms-error></span>
+            <button type="submit" class="btn btn--dark"><span>Revisar y confirmar pedido</span></button>
+          </fieldset>
+        </form>
+        <aside class="summary" aria-labelledby="t-cosum">
+          <h2 id="t-cosum">Tu pedido</h2>
+          <div class="summary__items" data-co-items></div>
+          <div class="summary__row"><span>Subtotal estimado</span><span data-sum-subtotal>0.00 Q</span></div>
+          <div class="summary__row"><span>Envío</span><span><span class="prov prov--pending">Odoo</span></span></div>
+          <div class="summary__row summary__row--total"><span>Total estimado</span><span data-sum-total>0.00 Q</span></div>
+          <p class="summary__note">Al confirmar, el servidor recalcula precio, promociones, impuestos y existencias en Odoo. Si algo cambió, te lo mostramos antes de pagar.</p>
+          <a class="linkbtn" href="carrito.html">Editar bolsa</a>
+        </aside>
+      </div>
+    </div>
+  </main>

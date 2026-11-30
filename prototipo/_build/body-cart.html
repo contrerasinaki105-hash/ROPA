@@ -1,0 +1,30 @@
+
+  <main id="contenido" class="page">
+    <div class="wrap">
+      <header class="phead">
+        <ol class="crumbs"><li><a href="index.html">Inicio</a></li><li>Bolsa de compras</li></ol>
+        <h1 class="h2">Bolsa de compras</h1>
+      </header>
+      <div class="cart">
+        <div>
+          <div data-cart-lines></div>
+          <div class="empty" data-cart-empty hidden>
+            <h3>Tu bolsa está vacía</h3>
+            <p>Explora el catálogo o usa el Personal Shopper para encontrar tu talla.</p>
+            <a class="btn btn--dark" href="catalogo.html?g=men"><span>Ir al catálogo</span></a>
+          </div>
+        </div>
+        <aside class="summary" aria-labelledby="t-sum" data-cart-summary>
+          <h2 id="t-sum">Resumen</h2>
+          <div class="summary__row"><span>Subtotal estimado</span><span data-sum-subtotal>0.00 Q</span></div>
+          <div class="summary__row"><span>Descuentos</span><span><span class="prov prov--pending">Los aplica Odoo</span></span></div>
+          <div class="summary__row"><span>Envío</span><span><span class="prov prov--pending">Lo calcula Odoo</span></span></div>
+          <div class="summary__row summary__row--total"><span>Total estimado</span><span data-sum-total>0.00 Q</span></div>
+          <p class="summary__note">Precios leídos del catálogo público el 29/11/2026. El total final (descuentos, envío e impuestos) lo confirma Odoo antes de pagar.</p>
+          <a class="btn btn--dark" href="checkout.html" data-go-checkout><span>Continuar al checkout</span></a>
+          <button type="button" class="btn btn--outline" data-cart-wa><span>Pedir por WhatsApp</span></button>
+          <a class="linkbtn" href="catalogo.html?g=men">Seguir comprando</a>
+        </aside>
+      </div>
+    </div>
+  </main>

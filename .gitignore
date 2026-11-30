@@ -1,0 +1,5 @@
+# Paquetes y copias de entregas (se generan; no van al repositorio)
+*.zip
+entregas/
+.claude/
+__pycache__/
