@@ -42,10 +42,12 @@ Lo que sigue pendiente de material: **video de campaña**, **fotos de mujer** y 
 El botón **"Sellos de datos"** (abajo a la izquierda) muestra u oculta los sellos:
 - 🟢 **Verificado 29/11:** 507 productos reales, todo el catálogo público (nombre, marca, precio, colores, tallas e imagen) leídos del sitio público, sucursales y políticas publicadas.
 - 🟡 **Pendiente:** existencias, stock por sucursal, descuentos, envío, pagos, descripciones, ranking de más vendidos y orden de novedades.
-- 🟣 **Demostración:** catálogo de mujer (sin foto ni precio; no se puede comprar), campaña editorial y tabla del Size Finder.
+- 🟣 **Demostración:** look editorial y tabla del Size Finder.
+
+**Solo caballero (decisión del 29/11/2026):** se quitó todo lo de dama (menú, portada, catálogo, Personal Shopper y la foto de tienda con el letrero "hombre y mujer").
 
 ## Qué funciona de verdad en el prototipo
-- Mega menú (Men, Women, Brands) con mouse, toque y teclado; menú móvil.
+- Mega menú (Men, Brands) con mouse, toque y teclado; menú móvil.
 - Búsqueda con sugerencias (tolera acentos) sobre los 507 productos verificados.
 - Catálogo con los 507 productos, filtros (colección, categoría, marca, talla, color, precio), orden, carga de 24 en 24 y URL que se puede compartir.
 - Ficha de producto con color, talla, cantidad, zoom, favoritos, mensaje de WhatsApp y barra fija en celular.
@@ -62,9 +64,9 @@ El botón **"Sellos de datos"** (abajo a la izquierda) muestra u oculta los sell
 ## Por validar (decisiones que tomé)
 1. Concepto "Las dos medidas", paleta del brief y logotipo tipográfico provisional (sin cambios desde la entrega 1).
 2. Usar el catálogo público real (507 productos) como datos verificados, en lugar de productos inventados. Ninguno muestra hoy precio tachado, así que no hay descuentos en pantalla.
-3. Women solo como demostración marcada mientras no exista ese catálogo.
+3. Sitio solo de caballero; los 21 productos sin foto en Odoo no salen en los carruseles de la portada.
 4. "New Arrivals" ordena por número de producto (provisional) hasta tener la fecha de publicación de Odoo.
-5. "Best Sellers" muestra los productos con más tallas hasta tener el ranking real de Odoo, y lo dice en pantalla.
+5. "Best Sellers" se llama "En todas las tallas" y muestra las prendas con más tallas, hasta tener el ranking real de Odoo.
 6. Municipio como texto libre; la lista oficial se carga en la versión conectada.
 7. Pago en el portal de Odoo vinculado al pedido (recomendado en la arquitectura).
 8. Las cuentas de cliente siguen en el portal de Odoo en la fase 1.

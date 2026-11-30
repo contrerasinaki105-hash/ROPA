@@ -86,11 +86,11 @@
     const wished = getWish().includes(p.id);
     const media = p.image
       ? `<img src="${img(p, 512)}" srcset="${img(p, 256)} 256w, ${img(p, 512)} 512w, ${img(p, 1024)} 1024w" sizes="(min-width:900px) 30vw, 48vw" width="512" height="640" loading="lazy" alt="${esc(p.name)}${p.brand ? ', ' + esc(p.brand) : ''}">`
-      : '<div class="slot slot--light" role="img" aria-label="Foto de demostración pendiente"><span>Demostración</span><small>Sin foto oficial</small></div>';
+      : '<div class="slot slot--light" role="img" aria-label="Producto sin foto en Odoo"><span>Foto pendiente</span><small>Sin foto en Odoo</small></div>';
     const quick = isBuyable(p) && p.sizes.length
       ? `<div class="pcard__quick"><span class="pcard__quick-label">Agregar talla${p.colors[0] ? ' · ' + esc(p.colors[0]) : ''}</span>${p.sizes.map((s) => `<button type="button" data-quick="${p.id}" data-size="${esc(s)}">${esc(s)}</button>`).join('')}</div>`
       : '';
-    const meta = p.colors.length ? `${p.colors.length} ${p.colors.length === 1 ? 'color' : 'colores'} · ${p.sizes[0] || ''}${p.sizes.length > 1 ? '–' + p.sizes[p.sizes.length - 1] : ''}` : (p.prov.kind === 'demo' ? 'Catálogo de mujer por confirmar' : '');
+    const meta = p.colors.length ? `${p.colors.length} ${p.colors.length === 1 ? 'color' : 'colores'} · ${p.sizes[0] || ''}${p.sizes.length > 1 ? '–' + p.sizes[p.sizes.length - 1] : ''}` : '';
     return `<article class="pcard">
       <div class="pcard__media">${media}
         <div class="pcard__badges">${provBadge(p.prov)}</div>
@@ -98,7 +98,7 @@
       </div>
       ${isBuyable(p) ? `<button type="button" class="pcard__fav" aria-label="Guardar ${esc(p.name)} en favoritos" aria-pressed="${wished}" data-fav="${p.id}">${HEART}</button>` : ''}
       <div class="pcard__body">
-        <span class="pcard__brand">${esc(p.brand || (p.prov.kind === 'demo' ? 'Women' : 'Big & Tall'))}</span>
+        <span class="pcard__brand">${esc(p.brand || 'Big & Tall')}</span>
         <h3 class="pcard__name"><a href="${pdpUrl(p)}">${esc(p.name)}</a></h3>
         <span class="pcard__price">${p.price != null ? fmtQ(p.price) + (p.compareAt > p.price ? `<span class="price-old">${fmtQ(p.compareAt)}</span>` : '') : '<span class="marker-inline">[PRECIO DEMO]</span>'}</span>
         <span class="pcard__meta">${esc(meta)}</span>
@@ -342,10 +342,10 @@
   // ---------- Listas de productos por tipo ----------
   function listFor(type, el) {
     const limit = +(el.dataset.limit || 8);
-    const real = PRODUCTS.filter((p) => p.prov.kind !== 'demo');
+    const real = PRODUCTS.filter((p) => p.image);
     let arr = [];
     if (type === 'new') arr = [...real].sort((a, b) => b.id - a.id);                       // provisional: ID mayor ≈ más reciente
-    else if (type === 'sizes') arr = [...real].sort((a, b) => b.sizes.length - a.sizes.length || b.colors.length - a.colors.length);
+    else if (type === 'sizes') { const seen = new Set(); arr = [...real].sort((a, b) => b.sizes.length - a.sizes.length || b.colors.length - a.colors.length).filter((p) => { const k = (p.brand || '') + p.name; return !seen.has(k) && seen.add(k); }); }
     else if (type === 'recent') arr = getRecent().map((id) => byId.get(id)).filter((p) => p && (PAGE !== 'product' || p.id !== currentId));
     else if (type === 'wish') arr = getWish().map((id) => byId.get(id));
     else if (type === 'related') { const cur = byId.get(currentId); arr = cur ? real.filter((p) => p.category === cur.category && p.id !== cur.id) : []; }
@@ -370,19 +370,12 @@
     const range = $('[data-ps-range]');
     const out = $('[data-ps-out]');
     const fillPS = () => {
-      const g = ($('[data-ps-form] input[name="g"]:checked') || {}).value;
-      if (g === 'women') {
-        cats.innerHTML = '<p class="news__note"><span class="prov prov--demo">Demostración</span> El catálogo de mujer aún no existe; verás productos de ejemplo.</p>';
-        sizes.innerHTML = '';
-        return;
-      }
       cats.innerHTML = '<label class="chip"><input type="radio" name="cat" value="" checked><span>Todo</span></label>' + DATA.categories.map((c) => `<label class="chip"><input type="radio" name="cat" value="${esc(c)}"><span>${esc(c)}</span></label>`).join('');
       const allSizes = [...DATA.sizeRange, ...[...new Set(PRODUCTS.filter((p) => p.sizeType === 'Talla numérica').flatMap((p) => p.sizes))].sort((a, b) => a - b)];
       sizes.innerHTML = '<label class="chip"><input type="radio" name="talla" value="" checked><span>Cualquiera</span></label>' + allSizes.map((s) => `<label class="chip"><input type="radio" name="talla" value="${esc(s)}"><span>${esc(s)}</span></label>`).join('');
     };
     if (cats) {
       fillPS();
-      $$('[data-ps-form] input[name="g"]').forEach((r) => r.addEventListener('change', fillPS));
       range.max = PRICE_MAX; range.value = PRICE_MAX;
       const upd = () => { out.textContent = +range.value >= PRICE_MAX ? 'Sin límite' : `Hasta ${range.value} Q`; };
       range.addEventListener('input', upd); upd();
@@ -488,7 +481,7 @@
   function catalog() {
     const form = $('[data-filter-form]');
     const state = {
-      g: params.get('g') || '', cat: params.get('cat') || '', brand: params.get('brand') || '', talla: params.get('talla') || '',
+      cat: params.get('cat') || '', brand: params.get('brand') || '', talla: params.get('talla') || '',
       color: params.get('color') || '', max: +(params.get('max') || 0), q: params.get('q') || '', sort: params.get('sort') || '',
     };
     const real = PRODUCTS.filter((p) => p.prov.kind !== 'demo');
@@ -502,15 +495,12 @@
     const maxEl = $('[data-max]'), maxOut = $('[data-max-out]'), sortEl = $('[data-sort]');
 
     const syncForm = () => {
-      ['g', 'cat', 'brand', 'talla', 'color'].forEach((k) => { const r = $(`input[name="${k}"][value="${CSS.escape(state[k])}"]`, form); if (r) r.checked = true; });
+      ['cat', 'brand', 'talla', 'color'].forEach((k) => { const r = $(`input[name="${k}"][value="${CSS.escape(state[k])}"]`, form); if (r) r.checked = true; });
       maxEl.max = PRICE_MAX; maxEl.value = state.max || PRICE_MAX; maxOut.textContent = state.max ? `Hasta ${state.max} Q` : 'Sin límite';
       sortEl.value = state.sort;
     };
     const filtered = () => {
       let arr = PRODUCTS.filter((p) => {
-        if (state.g === 'men' && p.gender !== 'men') return false;
-        if (state.g === 'women' && p.gender !== 'women') return false;
-        if (!state.g && p.prov.kind === 'demo') return false;            // la demo de mujer solo aparece si se pide
         if (state.cat && p.category !== state.cat) return false;
         if (state.brand && p.brand !== state.brand) return false;
         if (state.talla && !p.sizes.includes(state.talla)) return false;
@@ -525,18 +515,16 @@
       else if (state.sort === 'new') arr.sort((a, b) => b.id - a.id);
       return arr;
     };
-    const labels = { g: (v) => (v === 'men' ? 'Men' : 'Women'), cat: (v) => v, brand: (v) => v, talla: (v) => `Talla ${v}`, color: (v) => v, max: (v) => `Hasta ${v} Q`, q: (v) => `“${v}”` };
+    const labels = { cat: (v) => v, brand: (v) => v, talla: (v) => `Talla ${v}`, color: (v) => v, max: (v) => `Hasta ${v} Q`, q: (v) => `“${v}”` };
     let shown = 24;
     function render(push, keep) {
       if (!keep) shown = 24;
       const arr = filtered();
-      const title = state.q ? `Resultados para “${state.q}”` : state.cat || state.brand || (state.g === 'women' ? 'Women' : state.g === 'men' ? 'Men' : state.sort === 'new' ? 'New Arrivals' : 'Catálogo');
+      const title = state.q ? `Resultados para “${state.q}”` : state.cat || state.brand || (state.sort === 'new' ? 'New Arrivals' : 'Men');
       $('[data-cat-title]').textContent = title;
       $('[data-crumb]').textContent = title;
       d.title = `${title} — BIG & TALL`;
-      $('[data-cat-notice]').innerHTML = state.g === 'women'
-        ? '<div class="notice notice--demo"><span class="prov prov--demo">Demostración</span> La tienda actual no tiene catálogo de mujer. Estas prendas son ejemplos para mostrar el diseño: sin foto oficial, sin precio y no se pueden comprar.</div>'
-        : `<div class="notice"><span class="prov prov--verified">Verificado 29/11</span> ${real.length} productos reales leídos de la tienda pública el 29/11/2026. Precios, colores y tallas leídos del sitio actual; existencias pendientes de Odoo.</div>`;
+      $('[data-cat-notice]').innerHTML = `<div class="notice"><span class="prov prov--verified">Verificado 29/11</span> ${real.length} productos reales leídos de la tienda pública el 29/11/2026. Precios, colores y tallas leídos del sitio actual; existencias pendientes de Odoo.</div>`;
       $('[data-count-label]').textContent = `${arr.length} ${arr.length === 1 ? 'producto' : 'productos'}`;
       $('[data-apply-label]').textContent = `Ver ${arr.length} ${arr.length === 1 ? 'producto' : 'productos'}`;
       const res = $('[data-results]');
@@ -551,7 +539,7 @@
     }
     form.addEventListener('change', (e) => {
       const t = e.target;
-      if (t.name && t.type === 'radio') { state[t.name] = t.value; if (t.name === 'g' && t.value === 'women') { state.cat = state.brand = state.talla = state.color = ''; syncForm(); } render(true); }
+      if (t.name && t.type === 'radio') { state[t.name] = t.value; render(true); }
     });
     maxEl.addEventListener('input', () => { state.max = +maxEl.value >= PRICE_MAX ? 0 : +maxEl.value; maxOut.textContent = state.max ? `Hasta ${state.max} Q` : 'Sin límite'; render(true); });
     sortEl.addEventListener('change', () => { state.sort = sortEl.value; render(true); });
@@ -589,19 +577,18 @@
       <div class="pdp">
         <div>
           <div class="pdp__gallery ${p.image ? 'can-zoom' : ''}" data-gallery>
-            ${p.image ? `<img src="${img(p, 1024)}" srcset="${img(p, 512)} 512w, ${img(p, 1024)} 1024w, ${img(p, 1920)} 1920w" sizes="(min-width:1024px) 55vw, 100vw" width="1024" height="1280" alt="${esc(p.name)}${p.brand ? ', ' + esc(p.brand) : ''}" fetchpriority="high">` : '<div class="slot slot--light" role="img" aria-label="Foto de demostración pendiente"><span>Demostración</span><small>Sin foto oficial</small></div>'}
+            ${p.image ? `<img src="${img(p, 1024)}" srcset="${img(p, 512)} 512w, ${img(p, 1024)} 1024w, ${img(p, 1920)} 1920w" sizes="(min-width:1024px) 55vw, 100vw" width="1024" height="1280" alt="${esc(p.name)}${p.brand ? ', ' + esc(p.brand) : ''}" fetchpriority="high">` : '<div class="slot slot--light" role="img" aria-label="Producto sin foto en Odoo"><span>Foto pendiente</span><small>Sin foto en Odoo</small></div>'}
           </div>
           <div class="pdp__thumbs" aria-hidden="true">
             <div class="slot slot--light">Espalda</div><div class="slot slot--light">Detalle</div><div class="slot slot--light">Modelo</div>
           </div>
-          <p class="field__hint">${p.image ? 'Foto oficial servida por Odoo. Vistas adicionales por variante: pendientes de fotografía.' : ''}</p>
+          <p class="field__hint">${p.image ? 'Foto oficial servida por Odoo. Vistas adicionales por variante: pendientes de fotografía.' : 'Este producto no tiene foto en Odoo.'}</p>
         </div>
         <div class="pdp__info">
           <div>${provBadge(p.prov)}</div>
-          <p class="pdp__brand">${esc(p.brand || (p.prov.kind === 'demo' ? 'Women · demostración' : 'Big & Tall'))}</p>
+          <p class="pdp__brand">${esc(p.brand || 'Big & Tall')}</p>
           <h1 class="pdp__name">${esc(p.name)}</h1>
           <p class="pdp__price">${p.price != null ? fmtQ(p.price) + (p.compareAt > p.price ? ` <span class="price-old">${fmtQ(p.compareAt)}</span> <span class="prov prov--verified">Descuento publicado</span>` : '') : '<span class="marker-inline">[PRECIO DEMO]</span>'}</p>
-          ${p.prov.kind === 'demo' ? '<div class="notice notice--demo" style="margin:0">Producto de demostración: no existe en el catálogo de Big &amp; Tall y no se puede comprar.</div>' : ''}
           ${p.colors.length ? `<fieldset class="opt"><legend>Color <b data-color-label>${esc(sel.color)}</b></legend><div class="chips">${p.colors.map((c, i) => `<label class="chip"><input type="radio" name="color" value="${esc(c)}" ${i === 0 ? 'checked' : ''}><span>${esc(c)}</span></label>`).join('')}</div></fieldset>` : ''}
           ${p.sizes.length ? `<fieldset class="opt"><legend>${esc(p.sizeType)} <b data-size-label>Elige una</b></legend><div class="chips">${p.sizes.map((s) => `<label class="chip"><input type="radio" name="size" value="${esc(s)}"><span>${esc(s)}</span></label>`).join('')}</div>
             <button type="button" class="linkbtn" data-open-sf>¿Cuál es mi talla? Abrir Size Finder</button><span class="field__error" data-size-error></span></fieldset>` : ''}

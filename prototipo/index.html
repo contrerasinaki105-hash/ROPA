@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://www.bigandtall.com.gt">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261129k">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261129k">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261129l">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261129l">
   <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
 </head>
 <body data-page="home">
@@ -26,7 +26,6 @@
       <button class="nav__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
       <nav class="nav__primary" aria-label="Principal"><ul>
         <li><button type="button" class="nav__link" aria-expanded="false" aria-controls="mega-men" data-mega="men">Men</button></li>
-        <li><button type="button" class="nav__link" aria-expanded="false" aria-controls="mega-women" data-mega="women">Women</button></li>
         <li><a class="nav__link" href="catalogo.html?sort=new">New Arrivals</a></li>
         <li><button type="button" class="nav__link" aria-expanded="false" aria-controls="mega-brands" data-mega="brands">Brands</button></li>
       </ul></nav>
@@ -60,15 +59,6 @@
         <figure class="mega__photo frame mega__photo--img"><img src="https://www.bigandtall.com.gt/web/image/product.template/1460/image_1024" width="1024" height="1280" loading="lazy" alt="Modelo con chaqueta verde y jeans"><figcaption>Nueva temporada · Men</figcaption></figure>
       </div>
     </div>
-    <div class="mega" id="mega-women" data-panel="women" hidden>
-      <div class="mega__inner">
-        <div class="mega__col mega__col--wide"><p class="mega__label">Women</p>
-          <p class="mega__pending"><span class="marker">[CATÁLOGO DE MUJER — POR CONFIRMAR CON BIG &amp; TALL]</span></p>
-          <p class="mega__note">La tienda actual no tiene categorías de mujer. Puedes ver cómo se verá la sección con productos de demostración.</p>
-          <a class="link-arrow" href="catalogo.html?g=women">Ver Women (demostración)</a></div>
-        <figure class="mega__photo frame"><div class="slot slot--dark" role="img" aria-label="Espacio para foto editorial de mujer"><span>Foto editorial · mujer</span><small>Espacio reservado · 4:5</small></div></figure>
-      </div>
-    </div>
     <div class="mega" id="mega-brands" data-panel="brands" hidden>
       <div class="mega__inner mega__inner--brands"><p class="mega__label">Marcas en el catálogo</p>
         <ul class="brand-cloud" data-brand-cloud></ul>
@@ -85,7 +75,6 @@
         <li><a href="catalogo.html?g=men&amp;cat=Pantalonetas">Pantalonetas</a></li>
         <li><a href="catalogo.html?g=men&amp;cat=Su%C3%A9teres+y+Chaquetas">Suéteres y Chaquetas</a></li>
         <li><a href="catalogo.html?g=men&amp;cat=Ropa+interior+y+Accesorios">Ropa interior y Accesorios</a></li></ul></details>
-      <details class="mmenu__group"><summary>Women</summary><p class="mmenu__pending"><span class="marker">[CATÁLOGO DE MUJER — POR CONFIRMAR]</span></p><ul><li><a href="catalogo.html?g=women">Ver demostración</a></li></ul></details>
       <a class="mmenu__link" href="catalogo.html?sort=new">New Arrivals</a>
       <details class="mmenu__group"><summary>Brands</summary><ul class="mmenu__brands" data-brand-list></ul></details>
       <div class="mmenu__foot">
@@ -118,17 +107,17 @@
       </div>
       <ol class="scale" aria-hidden="true"><li data-tick>6XL</li><li data-tick>5XL</li><li data-tick>4XL</li><li data-tick>3XL</li><li data-tick>2XL</li><li data-tick>1XL</li></ol>
       <div class="hero__content">
-        <p class="eyebrow" data-hero-in>Guatemala · Chiquimula</p>
         <h1 class="hero__title">
           <span class="hero__line"><span class="hero__line-in">Beyond size.</span></span>
           <span class="hero__line"><span class="hero__line-in">Beyond <em>style.</em></span></span>
         </h1>
+        <p class="hero__sub" data-hero-in>Ropa para hombre de 1XL a 6XL en Ciudad de Guatemala y Chiquimula.</p>
         <div class="hero__cta">
           <span class="hero__rule" data-rule aria-hidden="true"></span>
           <div class="hero__actions" data-hero-in>
             <a class="btn btn--light" href="catalogo.html?g=men"><span>Shop Men</span></a>
             <span class="hero__divider" data-divider aria-hidden="true"></span>
-            <a class="btn btn--ghost" href="catalogo.html?g=women"><span>Shop Women</span></a>
+            <a class="btn btn--ghost" href="catalogo.html?sort=new"><span>New Arrivals</span></a>
           </div>
         </div>
       </div>
@@ -136,11 +125,11 @@
       <span class="axis axis--v" data-axis-v aria-hidden="true"></span>
     </section>
 
-    <!-- ===== Shop Men / Shop Women ===== -->
+    <!-- ===== Men / New Arrivals ===== -->
     <section class="sec sec--ink" aria-labelledby="t-split">
       <div class="wrap">
         <div class="sec__head" data-reveal>
-          <div><p class="eyebrow">Colecciones</p><h2 class="h2" id="t-split">Dos entradas, una misma medida</h2></div>
+          <div><h2 class="h2" id="t-split">Empieza por aquí</h2></div>
         </div>
         <div class="split">
           <a class="split__item" href="catalogo.html?g=men" data-reveal>
@@ -148,10 +137,10 @@
             <div class="split__photo"><img src="https://www.bigandtall.com.gt/web/image/product.template/1217/image_1024" width="1024" height="1280" loading="lazy" alt="Modelo con camisa manga larga estampada Shaquille O'Neal"></div>
             <div class="split__cap"><h3 class="split__title">Men</h3><span class="link-arrow">Ver catálogo</span></div>
           </a>
-          <a class="split__item" href="catalogo.html?g=women" data-reveal>
-            <span class="split__top"><span class="prov prov--demo">Demostración</span></span>
-            <div class="slot slot--dark" role="img" aria-label="Espacio para foto editorial de mujer"><span>Foto editorial · mujer</span><small>Espacio reservado · 4:5</small></div>
-            <div class="split__cap"><h3 class="split__title">Women</h3><span class="link-arrow">Ver demostración</span></div>
+          <a class="split__item" href="catalogo.html?sort=new" data-reveal>
+            <span class="split__top"><span class="prov prov--verified">Foto de producto real</span></span>
+            <div class="split__photo"><img src="https://www.bigandtall.com.gt/web/image/product.template/1460/image_1024" width="1024" height="1280" loading="lazy" alt="Modelo con chaqueta verde y jeans"></div>
+            <div class="split__cap"><h3 class="split__title">New Arrivals</h3><span class="link-arrow">Ver lo nuevo</span></div>
           </a>
         </div>
       </div>
@@ -162,7 +151,7 @@
     <section class="sec sec--paper" aria-labelledby="t-cats">
       <div class="wrap">
         <div class="sec__head">
-          <div><p class="eyebrow eyebrow--dark">Encuentra tu estilo</p><h2 class="h2" id="t-cats">Lo básico, a tu medida</h2>
+          <div><h2 class="h2" id="t-cats">Lo básico, a tu medida</h2>
             <p class="sec__lede"><span class="prov prov--verified">Fotos reales del catálogo</span> Una prenda real por categoría; cada foto lleva a su búsqueda.</p></div>
           <a class="link-arrow link-arrow--dark" href="catalogo.html?g=men">Ver todo</a>
         </div>
@@ -182,7 +171,7 @@
       <div class="wrap">
         <span class="axis-line" data-axis-draw aria-hidden="true"></span>
         <div class="sec__head">
-          <div><p class="eyebrow eyebrow--dark">New Arrivals</p><h2 class="h2" id="t-new">Recién llegados</h2>
+          <div><h2 class="h2" id="t-new">Recién llegados</h2>
             <p class="sec__lede">Productos reales del catálogo actual. <span class="prov prov--pending">Orden de novedades: pendiente de Odoo</span></p></div>
           <a class="link-arrow link-arrow--dark" href="catalogo.html?sort=new">Ver todo</a>
         </div>
@@ -194,21 +183,15 @@
     <section class="sec sec--ink" id="personal-shopper" aria-labelledby="t-ps">
       <div class="wrap ps">
         <div data-reveal>
-          <p class="eyebrow">Personal Shopper</p>
           <h2 class="h2" id="t-ps">Tu talla, tu estilo, tu presupuesto</h2>
           <p class="sec__lede">Cuatro respuestas y te mostramos lo que sí te queda. Usa las categorías, tallas y precios reales del catálogo.</p>
         </div>
         <form class="ps__form" action="catalogo.html" method="get" data-ps-form>
-          <fieldset class="ps__step"><legend>1 · ¿Para quién?</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="g" value="men" checked><span>Hombre</span></label>
-              <label class="chip"><input type="radio" name="g" value="women"><span>Mujer · demostración</span></label>
-            </div></fieldset>
-          <fieldset class="ps__step"><legend>2 · ¿Qué buscas?</legend><div class="chips" data-ps-cats></div></fieldset>
-          <fieldset class="ps__step"><legend>3 · ¿Tu talla?</legend>
+          <fieldset class="ps__step"><legend>¿Qué buscas?</legend><div class="chips" data-ps-cats></div></fieldset>
+          <fieldset class="ps__step"><legend>¿Tu talla?</legend>
             <div class="chips" data-ps-sizes></div>
             <p class="news__note">¿No la sabes? <a href="producto.html?id=1220#size-finder">Abre el Size Finder</a>.</p></fieldset>
-          <fieldset class="ps__step"><legend>4 · Presupuesto máximo</legend>
+          <fieldset class="ps__step"><legend>Presupuesto máximo</legend>
             <div class="range"><output data-ps-out>Q 600</output>
               <input type="range" name="max" min="50" max="600" step="10" value="600" aria-label="Presupuesto máximo en quetzales" data-ps-range></div></fieldset>
           <button type="submit" class="btn btn--light"><span>Ver mis prendas</span></button>
@@ -221,7 +204,7 @@
       <div class="wrap">
         <span class="axis-line" data-axis-draw aria-hidden="true"></span>
         <div class="sec__head">
-          <div><p class="eyebrow">Editorial · Shop the look</p><h2 class="h2" id="t-camp">Capas para la <em>temporada</em></h2>
+          <div><h2 class="h2" id="t-camp">Capas para la <em>temporada</em></h2>
             <p class="sec__lede"><span class="prov prov--demo">Look de demostración</span> Armado con fotos y precios reales del catálogo; se reemplaza por la foto de campaña oficial.</p></div>
         </div>
         <div class="campaign" data-campaign>
@@ -244,9 +227,9 @@
     <section class="sec sec--mist" aria-labelledby="t-best">
       <div class="wrap">
         <div class="sec__head">
-          <div><p class="eyebrow eyebrow--dark">Best Sellers</p><h2 class="h2" id="t-best">Los más elegidos</h2>
-            <p class="sec__lede"><span class="prov prov--pending">Ranking pendiente</span> Se calculará con los pedidos confirmados en Odoo. Mientras, mostramos productos del catálogo con más tallas disponibles.</p></div>
-          <a class="link-arrow link-arrow--dark" href="catalogo.html?g=men">Ver catálogo</a>
+          <div><h2 class="h2" id="t-best">En todas las tallas</h2>
+            <p class="sec__lede">Las prendas que hoy se ofrecen en más tallas del catálogo.</p></div>
+          <a class="link-arrow link-arrow--dark" href="catalogo.html">Ver catálogo</a>
         </div>
         <div class="grid-products grid-products--4" data-products="sizes" data-limit="4"></div>
       </div>
@@ -255,7 +238,7 @@
     <!-- ===== Marcas ===== -->
     <section class="sec sec--paper" id="marcas" aria-labelledby="t-brands">
       <div class="wrap">
-        <div class="sec__head"><div><p class="eyebrow eyebrow--dark">Featured Brands</p><h2 class="h2" id="t-brands">Marcas que te quedan</h2></div></div>
+        <div class="sec__head"><div><h2 class="h2" id="t-brands">Marcas que te quedan</h2></div></div>
         <div class="brands" data-brands-strip></div>
       </div>
     </section>
@@ -263,11 +246,11 @@
     <!-- ===== Historia ===== -->
     <section class="sec sec--ink" aria-labelledby="t-story">
       <div class="wrap story">
-        <div><p class="eyebrow">Our Story</p><h2 class="h2" id="t-story">Hecho a la medida de quien no cabe en lo estándar</h2></div>
+        <div><h2 class="h2" id="t-story">Más allá de la talla</h2></div>
         <span class="story__axis" aria-hidden="true"></span>
         <div class="story__text">
-          <p class="lead">Big &amp; Tall reúne marcas internacionales en tallas grandes, con dos tiendas en Guatemala y una tienda en línea.</p>
-          <p><span class="marker-inline">[HISTORIA DE LA MARCA: año de fundación, propósito y fundadores — pendiente del cliente]</span></p>
+          <p class="lead">Big &amp; Tall reúne marcas internacionales en tallas grandes para hombre, con dos tiendas en Guatemala y una tienda en línea.</p>
+          <p>Más de 500 prendas de 36 marcas, en tallas de 1XL a 6XL y de 38 a 62. Dos tiendas abiertas de lunes a domingo, con parqueo gratis.</p>
           <a class="link-arrow" href="#tiendas">Visítanos</a>
         </div>
       </div>
@@ -276,7 +259,7 @@
     <!-- ===== Vistos recientemente ===== -->
     <section class="sec sec--paper" aria-labelledby="t-recent" data-recent-section hidden>
       <div class="wrap">
-        <div class="sec__head"><div><p class="eyebrow eyebrow--dark">Recently Viewed</p><h2 class="h2" id="t-recent">Lo que viste</h2></div></div>
+        <div class="sec__head"><div><h2 class="h2" id="t-recent">Lo que viste</h2></div></div>
         <div class="rail" data-products="recent" data-limit="12"></div>
       </div>
     </section>
@@ -285,10 +268,9 @@
     <section class="sec sec--paper" id="tiendas" aria-labelledby="t-stores" style="padding-top:0">
       <div class="wrap">
         <span class="axis-line" data-axis-draw aria-hidden="true"></span>
-        <div class="sec__head"><div><p class="eyebrow eyebrow--dark">Visit Our Stores</p><h2 class="h2" id="t-stores">Pruébatelo en tienda</h2></div></div>
-        <div class="store-photos">
+        <div class="sec__head"><div><h2 class="h2" id="t-stores">Pruébatelo en tienda</h2></div></div>
+        <div class="store-photos store-photos--one">
           <figure><img src="img/sitio/tienda-1.webp" width="690" height="460" loading="lazy" alt="Fachada de tienda Big &amp; Tall con vitrina de tallas grandes"></figure>
-          <figure><img src="img/sitio/tienda-2.webp" width="690" height="460" loading="lazy" alt="Fachada con rótulo Big &amp; Tall Tallas Grandes, hombre y mujer"></figure>
           <figcaption class="field__hint"><span class="prov prov--verified">Imágenes de bigandtall.com.gt/sucursales</span> Ilustrativas según el nombre de archivo publicado; conviene reemplazarlas por fotos reales de cada tienda.</figcaption>
         </div>
         <div class="stores" data-stores></div>
@@ -298,7 +280,7 @@
     <!-- ===== Newsletter ===== -->
     <section class="sec sec--ink" aria-labelledby="t-news">
       <div class="wrap news">
-        <div><p class="eyebrow">Newsletter</p><h2 class="h2" id="t-news">Primero en saber de cada llegada</h2></div>
+        <div><h2 class="h2" id="t-news">Primero en saber de cada llegada</h2></div>
         <div>
           <form data-news-form novalidate>
             <label class="sr-only" for="news-email">Correo electrónico</label>
@@ -320,7 +302,7 @@
           <p><small>Logotipo tipográfico provisional hasta recibir el logo oficial en vector.</small></p>
         </div>
         <div><h4>Comprar</h4><ul>
-          <li><a href="catalogo.html?g=men">Men</a></li><li><a href="catalogo.html?g=women">Women (demostración)</a></li>
+          <li><a href="catalogo.html?g=men">Men</a></li>
           <li><a href="catalogo.html?sort=new">New Arrivals</a></li><li><a href="index.html#marcas">Brands</a></li>
           <li><a href="index.html#personal-shopper">Personal Shopper</a></li></ul></div>
         <div><h4>Ayuda</h4><ul>
@@ -347,7 +329,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
-  <script src="assets/js/data.js?v=20261129k" defer></script>
-  <script src="assets/js/app.js?v=20261129k" defer></script>
+  <script src="assets/js/data.js?v=20261129l" defer></script>
+  <script src="assets/js/app.js?v=20261129l" defer></script>
 </body>
 </html>

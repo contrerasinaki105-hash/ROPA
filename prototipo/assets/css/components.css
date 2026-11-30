@@ -375,3 +375,6 @@ body:not([data-page="home"]) [data-hero-in]{visibility:visible !important;animat
 .garments span{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 8px;background:linear-gradient(transparent,rgba(8,8,8,.8));color:var(--paper);font-size:.75rem;font-weight:600;letter-spacing:.06em}
 .garments a:hover img,.garments a:focus-visible img{transform:scale(1.05)}
 @media (min-width:768px){ .garments{grid-template-columns:repeat(6,1fr)} }
+.hero__sub{max-width:34ch;margin:-12px 0 28px;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.5;color:var(--paper)}
+.store-photos--one{grid-template-columns:1fr !important}
+.store-photos--one figure{aspect-ratio:21/9}

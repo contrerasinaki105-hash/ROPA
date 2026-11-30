@@ -3,7 +3,7 @@
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-V = "20261129k"
+V = "20261129l"
 SITE = "https://www.bigandtall.com.gt"
 
 HEART = '<svg class="icon-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>'
@@ -59,7 +59,6 @@ def header():
       <button class="nav__burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span><span></span></button>
       <nav class="nav__primary" aria-label="Principal"><ul>
         <li><button type="button" class="nav__link" aria-expanded="false" aria-controls="mega-men" data-mega="men">Men</button></li>
-        <li><button type="button" class="nav__link" aria-expanded="false" aria-controls="mega-women" data-mega="women">Women</button></li>
         <li><a class="nav__link" href="catalogo.html?sort=new">New Arrivals</a></li>
         <li><button type="button" class="nav__link" aria-expanded="false" aria-controls="mega-brands" data-mega="brands">Brands</button></li>
       </ul></nav>
@@ -80,15 +79,6 @@ def header():
       <div class="suggest" id="sugerencias" role="listbox" aria-label="Sugerencias" data-suggest hidden></div>
     </div>
     {mega_men()}
-    <div class="mega" id="mega-women" data-panel="women" hidden>
-      <div class="mega__inner">
-        <div class="mega__col mega__col--wide"><p class="mega__label">Women</p>
-          <p class="mega__pending"><span class="marker">[CATÁLOGO DE MUJER — POR CONFIRMAR CON BIG &amp; TALL]</span></p>
-          <p class="mega__note">La tienda actual no tiene categorías de mujer. Puedes ver cómo se verá la sección con productos de demostración.</p>
-          <a class="link-arrow" href="catalogo.html?g=women">Ver Women (demostración)</a></div>
-        <figure class="mega__photo frame"><div class="slot slot--dark" role="img" aria-label="Espacio para foto editorial de mujer"><span>Foto editorial · mujer</span><small>Espacio reservado · 4:5</small></div></figure>
-      </div>
-    </div>
     <div class="mega" id="mega-brands" data-panel="brands" hidden>
       <div class="mega__inner mega__inner--brands"><p class="mega__label">Marcas en el catálogo</p>
         <ul class="brand-cloud" data-brand-cloud></ul>
@@ -105,7 +95,6 @@ def header():
         <li><a href="catalogo.html?g=men&amp;cat=Pantalonetas">Pantalonetas</a></li>
         <li><a href="catalogo.html?g=men&amp;cat=Su%C3%A9teres+y+Chaquetas">Suéteres y Chaquetas</a></li>
         <li><a href="catalogo.html?g=men&amp;cat=Ropa+interior+y+Accesorios">Ropa interior y Accesorios</a></li></ul></details>
-      <details class="mmenu__group"><summary>Women</summary><p class="mmenu__pending"><span class="marker">[CATÁLOGO DE MUJER — POR CONFIRMAR]</span></p><ul><li><a href="catalogo.html?g=women">Ver demostración</a></li></ul></details>
       <a class="mmenu__link" href="catalogo.html?sort=new">New Arrivals</a>
       <details class="mmenu__group"><summary>Brands</summary><ul class="mmenu__brands" data-brand-list></ul></details>
       <div class="mmenu__foot">
@@ -128,7 +117,7 @@ def footer():
           <p><small>Logotipo tipográfico provisional hasta recibir el logo oficial en vector.</small></p>
         </div>
         <div><h4>Comprar</h4><ul>
-          <li><a href="catalogo.html?g=men">Men</a></li><li><a href="catalogo.html?g=women">Women (demostración)</a></li>
+          <li><a href="catalogo.html?g=men">Men</a></li>
           <li><a href="catalogo.html?sort=new">New Arrivals</a></li><li><a href="index.html#marcas">Brands</a></li>
           <li><a href="index.html#personal-shopper">Personal Shopper</a></li></ul></div>
         <div><h4>Ayuda</h4><ul>

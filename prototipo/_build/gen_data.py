@@ -3,6 +3,7 @@
 import json, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 src = json.load(open(ROOT / 'data/_lectura-publica-2026-11-29.json', encoding='utf-8'))
+NO_PHOTO = set(json.load(open(ROOT / 'data/_sin-foto-en-odoo.json')))  # Odoo devuelve su imagen genérica
 BR = ["Shaquille O'neal","St. John's Bay","US Polo Assn","U.S. Polo Assn","Van Heusen","All In Motion","Athletic Works","Deluxe Leisure","Mutual Weave","Original use","Planet B","Fruit of the Loom","Tommy Hilfiger","Tommy Bahama","Calvin Klein","Polo Ralph Lauren","Ralph Lauren","Under Armour","B+T Essentials","Mode XL","Goodfellow","Columbia","Dockers","Wrangler","Thickems","Xersion","Arizona","Stylus","Nautica","Levi's","Boohooman","Enyce","Branigans","George","Jockey","Magnus","Hanes","Chaps","Izod","Nike","Adidas","Puma","Lee","B+T"]
 pretty = {"Original use": "Original Use", "Shaquille O'neal": "Shaquille O'Neal", "U.S. Polo Assn": "US Polo Assn", "Branigans": "Branigans"}
 out = []
@@ -26,17 +27,13 @@ for p in src:
     out.append(dict(id=p['templateId'], name=n2, fullName=n, brand=brand, category=p['category'], gender='men',
         price=price, compareAt=old, colors=at.get('Color', []), sizeType='Talla numérica' if 'Talla Numérica' in at else 'Talla', sizes=sizes,
         fit=at.get('Corte', []), length=at.get('Largo', []),
-        image='https://www.bigandtall.com.gt/web/image/product.template/%d/image_' % p['templateId'],
+        image=None if p['templateId'] in NO_PHOTO else 'https://www.bigandtall.com.gt/web/image/product.template/%d/image_' % p['templateId'],
         url='https://www.bigandtall.com.gt' + p['url'], cartOnSite=p.get('cartButton'),
         prov=dict(kind='verified', source='bigandtall.com.gt (lectura pública)', checkedAt='2026-11-29')))
-demo = [("Blusa de lino","Blusas"),("Vestido midi","Vestidos"),("Jeans de tiro alto","Pantalones"),("Blazer estructurado","Chaquetas"),("Top de punto","Tops"),("Pantalón palazzo","Pantalones")]
-for i, (n, c) in enumerate(demo):
-    out.append(dict(id=900001 + i, name=n, fullName=n, brand=None, category=c, gender='women', price=None, compareAt=None, colors=[], sizeType='Talla', sizes=[], fit=[], length=[], image=None, url=None, cartOnSite=False,
-        prov=dict(kind='demo', note='Catálogo de mujer por confirmar con Big & Tall')))
 prev = (ROOT / 'assets/js/data.js').read_text(encoding='utf-8')
 data = json.loads(prev[prev.index('{'):prev.rindex('}') + 1])
 data['products'] = out
-data['meta']['note'] = f'{len(out)-len(demo)} productos verificados = lectura pública de bigandtall.com.gt el 29/11/2026. Existencias, descuentos y descripciones: pendientes de Odoo. Productos de mujer: demostración.'
+data['meta']['note'] = f'{len(out)} productos verificados (solo caballero) = lectura pública de bigandtall.com.gt el 29/11/2026. Existencias, descuentos y descripciones: pendientes de Odoo. '
 (ROOT / 'assets/js/data.js').write_text('/* Generado el 29/11/2026 desde la lectura pública del sitio. Clasificación por objeto en "prov". */\nwindow.BT_DATA = ' + json.dumps(data, ensure_ascii=False) + ';\n', encoding='utf-8')
-real = [o for o in out if o['prov']['kind'] == 'verified']
-print('productos', len(real), 'con descuento', sum(1 for o in real if o['compareAt']), 'sin marca', sum(1 for o in real if not o['brand']))
+real = out
+print('sin foto', sum(1 for o in out if not o['image']), 'productos', len(real), 'con descuento', sum(1 for o in real if o['compareAt']), 'sin marca', sum(1 for o in real if not o['brand']))
